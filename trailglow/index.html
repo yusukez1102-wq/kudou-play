@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; connect-src 'none'">
+  <meta name="theme-color" content="#101c20">
+  <title>歩獣の灯り道</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <span class="trail-badge" aria-hidden="true">歩</span>
+    <div><p class="eyebrow">KUDOU / 小さな探索</p><h1>歩獣の灯り道</h1></div>
+    <span class="issue">探索記録 01</span>
+  </header>
+
+  <section id="intro" aria-labelledby="intro-title" class="screen intro">
+    <div class="intro-copy">
+      <p class="eyebrow soft">三つの環境 ・ 3分間</p>
+      <h2 id="intro-title">足跡をたどり、<br>灯りをともす。</h2>
+      <p>歩獣が残した足跡を集めて、各エリアの灯台へ。灯りをともした後も、光のかけらで得点を伸ばせます。</p>
+      <button type="button" class="action" id="start">探索を始める <span aria-hidden="true">↗</span></button>
+      <p class="fine">矢印キー / WASD ・ となりのマスをクリックまたはタップ</p>
+    </div>
+    <aside class="poster" aria-hidden="true">
+      <img src="mark.svg" alt="">
+      <div class="poster-notes"><span>WALKER TRAIL</span><span>01 / 03</span></div>
+    </aside>
+  </section>
+
+  <section id="play" aria-label="探索盤" class="screen play" hidden>
+    <div class="hud">
+      <div><span class="eyebrow soft">エリア <b id="area-number">1 / 3</b></span><h2 id="area">苔の小径</h2></div>
+      <div class="metric"><span>全体の残り</span><strong id="time">3:00</strong></div>
+      <div class="metric"><span>得点</span><strong id="score">0</strong></div>
+    </div>
+    <div class="play-body">
+      <div class="board-wrap">
+        <div id="board" class="board" role="group" aria-label="となりのマスを選ぶと移動"></div>
+      </div>
+      <aside class="guide">
+        <p class="phase" id="phase">次へ 1:00</p>
+        <p id="mission" aria-live="polite">足跡 0 / 3</p>
+        <ul class="legend" aria-label="地図の記号">
+          <li><i class="legend-foot" aria-hidden="true">••</i> 足跡</li>
+          <li><i class="legend-beacon" aria-hidden="true">◆</i> 灯台</li>
+          <li><i class="legend-spark" aria-hidden="true">✦</i> 光のかけら</li>
+        </ul>
+        <div class="pad" aria-label="方向ボタン">
+          <button type="button" data-move="up" aria-label="上">↑</button>
+          <button type="button" data-move="left" aria-label="左">←</button>
+          <button type="button" data-move="down" aria-label="下">↓</button>
+          <button type="button" data-move="right" aria-label="右">→</button>
+        </div>
+      </aside>
+    </div>
+    <div id="announce" class="sr" aria-live="polite"></div>
+  </section>
+
+  <section id="result" aria-labelledby="result-title" class="screen result" hidden>
+    <p class="eyebrow soft">探索記録 ・ 結果</p>
+    <h2 id="result-title" tabindex="-1">三分間の足跡</h2>
+    <div class="results">
+      <div><span>総得点</span><strong id="final-score">0</strong></div>
+      <div><span>足跡</span><strong id="final-feet">0 / 9</strong></div>
+      <div><span>灯台</span><strong id="final-lights">0 / 3</strong></div>
+    </div>
+    <p id="final-note"></p>
+    <button type="button" class="action" id="again">もう一度 <span aria-hidden="true">↺</span></button>
+    <p class="fine">本編 KUDOU（PLiCy で無料公開中）：<a href="https://plicy.net/GamePlay/243303" rel="noopener noreferrer" target="_blank">https://plicy.net/GamePlay/243303</a></p>
+  </section>
+  <footer class="foot"><span>戦闘なしの小さな探索</span><span>得点はこのプレイの中だけ</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg width="800" height="630" viewBox="0 0 800 630" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#112932"/><stop offset="1" stop-color="#457461"/></linearGradient><linearGradient id="way" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#466951"/><stop offset="1" stop-color="#8ea577"/></linearGradient><radialGradient id="light"><stop stop-color="#fff9ac"/><stop offset=".25" stop-color="#f5d390" stop-opacity=".75"/><stop offset="1" stop-color="#f5d390" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="630" fill="url(#sky)"/>
+<circle cx="569" cy="184" r="113" fill="#dcebb3" opacity=".22"/>
+<g fill="none" stroke="#96ba9e" opacity=".30">
+<path d="M0 166Q119 113 246 154T511 169T801 109"/><path d="M0 186Q119 133 246 174T511 189T801 129"/><path d="M0 206Q119 153 246 194T511 209T801 149"/>
+<path d="M65 370 L720 370 M20 390 L780 390 M0 411 L800 411 M0 435 L800 435 M0 465 L800 465 M0 498 L800 498 M0 538 L800 538"/>
+</g>
+<path d="M0 353Q123 330 203 277T368 288T533 257T800 257V630H0" fill="#355b4c"/>
+<path d="M0 403Q120 384 300 304Q508 243 800 350V630H0" fill="#223d35"/>
+<path d="M5 630Q223 477 291 456Q332 440 433 398T568 317Q606 297 552 274L587 273Q670 312 523 416Q385 498 320 630Z" fill="url(#way)"/>
+<g fill="#122a27"><path d="M0 607L73 201L75 331L125 261L111 360L152 379L112 382L135 442L85 419L63 510L109 576Z"/><path d="M800 630L746 126L725 283L700 235L723 345L664 355L710 383L675 445L722 408L751 617Z"/></g>
+<g fill="#eaf0aa" opacity=".9"><circle cx="238" cy="552" r="9"/><circle cx="256" cy="543" r="7"/><circle cx="370" cy="456" r="8"/><circle cx="387" cy="451" r="6"/><circle cx="502" cy="384" r="7"/><circle cx="517" cy="378" r="5"/></g>
+<circle cx="573" cy="274" r="89" fill="url(#light)"/>
+<path d="M573 229l29 38-29 38-29-38Z" fill="#f7d48d" stroke="#fff5b4" stroke-width="4"/>
+<path d="M573 309v28m-24 0h48" stroke="#e1d99f" stroke-width="5" stroke-linecap="round"/>
+<g fill="#e3f3a9"><circle cx="360" cy="246" r="3"/><circle cx="444" cy="219" r="4"/><circle cx="639" cy="328" r="3"/><circle cx="192" cy="389" r="4"/><circle cx="304" cy="329" r="3"/><circle cx="568" cy="380" r="4"/><circle cx="615" cy="243" r="3"/></g>
+</svg>

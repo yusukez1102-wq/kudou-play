@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>空綱の渡り</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body><main>
+<header><span>空綱の渡り</span><span class="series">KUDOU 小作品 03</span></header>
+<section id="field" aria-label="グラップルのプレイ画面"><canvas id="world" aria-hidden="true"></canvas><div id="hud" hidden><span id="zone"></span><strong id="count"></strong><time id="time"></time></div>
+<div id="intro" class="panel"><p class="eyebrow">振り子で渡る / 全18区間</p><h1>空綱の渡り</h1><p>フックで浮島をつなぐ、3分ほどの空中アクション。</p><p>進む方向へ振れ、<strong>「今だ」</strong>が出たらキーを離そう。<br>PC：スペースを押して掛け、離して飛ぶ。<br>マウス・タッチ：下のボタンを長押しして離す。</p><button id="start">渡りを始める</button></div>
+<div id="result" class="panel" hidden><p class="eyebrow">航路記録</p><h1 id="finish"></h1><p id="stats"></p><p class="link">本編 KUDOU（PLiCy で無料公開中）：<a href="https://plicy.net/GamePlay/243303" target="_blank" rel="noopener noreferrer">https://plicy.net/GamePlay/243303</a></p><button id="again">もう一度</button></div>
+</section>
+<footer><p id="hint" role="status" aria-live="polite">振り子の先で手を離す</p><button id="grapple" hidden aria-label="押してフックを掛け、離して飛ぶ">押して掛ける</button></footer>
+</main><script src="game.js" defer></script></body></html>
