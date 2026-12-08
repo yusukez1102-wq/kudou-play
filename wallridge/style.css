@@ -14,3 +14,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controls button[data-lit="yes"]{color:#202f2b;background:var(--gold)}
 @media(max-height:610px),(max-width:550px){main{padding:8px 10px;gap:6px}.hud>div{padding:5px 6px}.hud b{font-size:15px}.hud small{font-size:10px}.tag{padding:4px 7px}.card p{margin:4px 0}.card .link{font-size:11px}button{min-height:42px}}
 @media(max-width:415px){.hud>div{display:block}.hud small{display:block}.prompt{font-size:12px}}
+
+/* The bundled language picker is available on every screen. */
+
+.language-switch{display:flex;flex:none;gap:4px;align-items:center;margin-inline-start:auto}
+.language-switch button{font:inherit;font-size:12px;letter-spacing:0;line-height:1.25;min-height:36px;padding:6px 8px;border:1px solid #5a7b83;border-radius:6px;background:#182c35;color:#e9f8f8;white-space:nowrap}
+.language-switch button[aria-pressed="true"]{background:#c0eee4;color:#182c35;border-color:#c0eee4}
+.language-switch button:focus-visible{outline:2px solid #ffe29b;outline-offset:2px}
+@media(max-width:520px){header>.language-switch{margin-inline-start:0}.language-switch button{padding:6px;min-height:34px}}
+@media(max-width:520px){header{flex-wrap:wrap}header .tag{display:none}}

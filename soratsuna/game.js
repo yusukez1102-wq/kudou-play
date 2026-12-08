@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+const locale=window.KudouLocale;
 const $ = id => document.getElementById(id);
 const canvas=$('world'),ctx=canvas.getContext('2d'), tau=2*Math.PI;
 const gates=Array.from({length:18},(_,i)=>({length:[162,175,151,168,181,157][i%6],omega:[.300,.311,.290,.305,.296,.313][i%6],aim:[.96,1.0,1.04,.93,1.02,.98][i%6]}));
@@ -10,10 +11,10 @@ const angle=(g,s)=>-1.14*Math.cos(s*g.omega);
 const phase=(g,s)=>(s*g.omega)%tau;
 const current=()=>gates[Math.min(state.index,gates.length-1)];
 const ready=now=>state.type==='swing'&&phase(current(),(now-state.t)/1000)<Math.PI&&Math.abs(angle(current(),(now-state.t)/1000)-current().aim)<=.108;
-function say(text,hot=false){if($('hint').textContent!==text)$('hint').textContent=text;$('hint').parentNode.dataset.ready=hot;}
+function say(text,hot=false){locale.text($('hint'),text);$('hint').parentNode.dataset.ready=hot;}
 function newState(){return {type:'wait',index:0,t:0};}
-function start(){gesture=null;mode='play';state=newState();t0=performance.now();elapsed=0;losses=0;score=0;$('intro').hidden=$('result').hidden=true;$('hud').hidden=$('grapple').hidden=false;$('count').textContent='0 / 18';$('zone').textContent='薄明の谷';$('time').textContent='00:00';$('grapple').textContent='押して掛ける';say('押し続けてフックを掛ける');$('grapple').focus({preventScroll:true});}
-function stop(win){mode='result';gesture=null;$('hud').hidden=$('grapple').hidden=true;$('result').hidden=false;$('finish').textContent=win?'18の浮島を踏破':'ここまでの記録';$('stats').textContent=state.index+' / 18 区間 · '+format(elapsed)+' · '+score+'点 · 落下 '+losses+'回';$('again').focus({preventScroll:true});say('結果を記録しました');}
+function start(){gesture=null;mode='play';state=newState();t0=performance.now();elapsed=0;losses=0;score=0;$('intro').hidden=$('result').hidden=true;$('hud').hidden=$('grapple').hidden=false;$('count').textContent='0 / 18';locale.text($('zone'),'薄明の谷');$('time').textContent='00:00';locale.text($('grapple'),'押して掛ける');say('押し続けてフックを掛ける');$('grapple').focus({preventScroll:true});}
+function stop(win){mode='result';gesture=null;$('hud').hidden=$('grapple').hidden=true;$('result').hidden=false;locale.text($('finish'),win?'18の浮島を踏破':'ここまでの記録');locale.text($('stats'),state.index+' / 18 区間 · '+format(elapsed)+' · '+score+'点 · 落下 '+losses+'回',state.index+' / 18 sections · '+format(elapsed)+' · '+score+' points · Falls '+losses);$('again').focus({preventScroll:true});say('結果を記録しました');}
 function press(kind){if(mode!=='play'||state.type!=='wait'||gesture!==null)return;gesture=kind;state={...state,type:'swing',t:performance.now()};}
 function release(kind,abort=false){if(gesture!==kind||mode!=='play'||state.type!=='swing')return;gesture=null;
  const now=performance.now(),g=current(),a=angle(g,(now-state.t)/1000),ok=!abort&&ready(now),[x,y]=pos(g,a);
@@ -30,7 +31,7 @@ $('grapple').addEventListener('pointercancel',e=>release(e.pointerId,true));
 $('grapple').addEventListener('lostpointercapture',e=>release(e.pointerId,true));
 addEventListener('blur',cancel);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();});
 const palettes=[['#14364a','#14958d'],['#29294d','#a888da'],['#513439','#f59f80']];
-function txt(x,y,s,color='#eff8fb',align='center',n=15){ctx.fillStyle=color;ctx.textAlign=align;ctx.font='700 '+n+'px system-ui,sans-serif';ctx.fillText(s,x,y);}
+function txt(x,y,s,color='#eff8fb',align='center',n=15){ctx.fillStyle=color;ctx.textAlign=align;ctx.font='700 '+n+'px system-ui,sans-serif';ctx.fillText(locale.t(s),x,y);}
 function poly(pts,fill){ctx.fillStyle=fill;ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
 function line(a,b,stroke,width=2){ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
 function circle(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fillStyle=fill;ctx.fill();}
@@ -57,8 +58,8 @@ function draw(now){
  circle(...xy,8,'#0e2938');circle(xy[0],xy[1],5.2,win?'#ffba6d':'#f8ffff');
  txt(448,195,'次の浮島','#e3f2fb');if(win)txt(379,116,'今だ：離す','#ffd79a','center',21);
  if(mode==='play'){
-  $('zone').textContent=['薄明の谷','紫雲の列','残照の崖'][band];$('count').textContent=index+' / 18';$('time').textContent=format(elapsed);
-  $('grapple').textContent=t==='wait'?'押して掛ける':t==='swing'?(win?'今だ：離す':'押し続ける'):'着地を待つ';
+  locale.text($('zone'),['薄明の谷','紫雲の列','残照の崖'][band]);$('count').textContent=index+' / 18';$('time').textContent=format(elapsed);
+  locale.text($('grapple'),t==='wait'?'押して掛ける':t==='swing'?(win?'今だ：離す':'押し続ける'):'着地を待つ');
   say(t==='wait'?(losses&&state.ok===false?'落下：もう一度フックを掛けよう':'押し続けてフックを掛ける'):t==='flight'?(state.ok?'着地へ':'角度が外れました'):(win?'今だ：キー・ボタンを離す':'振れを待ち、合図で離す'),win);
  }
  requestAnimationFrame(draw);

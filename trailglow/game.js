@@ -61,6 +61,7 @@
   if(typeof module==="object" && module.exports) Object.assign(module.exports,{COLUMNS,ROWS,DURATION,PHASE,levels,start,tick,target,adjacent,move});
   if(typeof document==="undefined") return;
 
+  const locale=window.KudouLocale;
   const $=id=>document.getElementById(id);
   const intro=$("intro"), play=$("play"), result=$("result"), board=$("board");
   const announce=$("announce"), pad=document.querySelector(".pad");
@@ -69,7 +70,7 @@
   const keys={ArrowUp:"up",ArrowLeft:"left",ArrowDown:"down",ArrowRight:"right",
               w:"up",a:"left",s:"down",d:"right"};
   const fmt=ms=>{const sec=Math.max(0,Math.ceil(ms/1000));return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");};
-  const change=(node,t)=>{if(node.textContent!==t)node.textContent=t;};
+  const change=locale.text;
   for(let i=0;i<COLUMNS*ROWS;i++){
     const el=document.createElement("button");
     el.type="button";el.className="cell";el.tabIndex=-1;el.dataset.pos=String(i);
@@ -89,7 +90,8 @@
         l.feet.includes(i)&&!state.feet.has(i)?"足跡":state.lit&&l.sparks.includes(i)&&!state.wisps.has(i)?"光のかけら":"通路";
       el.className="cell "+(wall?"wall":"open")+(player?" player":"");
       el.dataset.near=near?"true":"false";el.disabled=!near;
-      el.setAttribute("aria-label",name+"、"+(Math.floor(i/COLUMNS)+1)+"行 "+(i%COLUMNS+1)+"列");
+      const row=Math.floor(i/COLUMNS)+1,col=i%COLUMNS+1;
+      locale.label(el,name+"、"+row+"行 "+col+"列",locale.en(name)+", row "+row+" column "+col);
       const style={ "現在地":["●","is-you"], "灯台":["◆","is-beacon"], "点灯済みの灯台":["◆","is-lit"],
                     "足跡":["••","is-foot"], "光のかけら":["✦","is-spark"] }[name]||["",""];
       g.textContent=style[0];g.className="symbol "+style[1];
@@ -100,16 +102,18 @@
     change($("area"),l.name);change($("area-number"),(state.area+1)+" / 3");
     change($("time"),fmt(DURATION-state.elapsed));
     change($("score"),String(state.score));
-    change($("phase"),(state.area===2?"探索終了まで ":"次のエリアまで ")+fmt((state.area+1)*PHASE-state.elapsed));
+    const left=fmt((state.area+1)*PHASE-state.elapsed);
+    change($("phase"),(state.area===2?"探索終了まで ":"次のエリアまで ")+left,(state.area===2?"Explore for ":"Next area in ")+left);
     change($("mission"),state.lit?"灯台点灯！ 光のかけら "+state.wisps.size+" / 4":
-      "足跡 "+state.feet.size+" / 3"+(state.feet.size===3?" ・ 灯台へ":""));
+      "足跡 "+state.feet.size+" / 3"+(state.feet.size===3?" ・ 灯台へ":""),
+      state.lit?"Beacon lit! Sparks "+state.wisps.size+" / 4":"Tracks "+state.feet.size+" / 3"+(state.feet.size===3?" · To the beacon":""));
   }
   function finish(){
     clearInterval(timer);timer=null;
     $("final-score").textContent=state.score;
     $("final-feet").textContent=state.totalFeet+" / 9";
     $("final-lights").textContent=state.lights+" / 3";
-    $("final-note").textContent=state.lights===3?"三つの灯台すべてに灯りがともりました。":"まだ灯りを待つ灯台があります。もう一度、違う道を試してみましょう。";
+    change($("final-note"),state.lights===3?"三つの灯台すべてに灯りがともりました。":"まだ灯りを待つ灯台があります。もう一度、違う道を試してみましょう。");
     screen("result");$("result-title").focus();
   }
   function refresh(motion=null,destination=null) {
@@ -119,7 +123,7 @@
     tick(state,now);
     if(state.done){finish();return;}
     let redraw=paintedArea!==state.area;
-    if(redraw)change(announce,levels[state.area].name+"に入りました。");
+    if(redraw)change(announce,levels[state.area].name+"に入りました。","Entered "+locale.en(levels[state.area].name)+".");
     if(motion!==null||(!redraw&&destination!==null)){
       const p=motion!==null?target(state.pos,motion):destination, old=state.pos;
       if(p!==null){

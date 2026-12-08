@@ -1,5 +1,6 @@
 "use strict";
 (() => {
+ const locale=window.KudouLocale;
  const G=document.getElementById.bind(document), cvs=G("course"),cx=cvs.getContext("2d");
  const DURATION=183000, START=2600, SECTOR=61000, WIDTH=960, HEIGHT=450;
  const themes=[["#314e64","#d68c7e","#a9c9c1","風の谷"],["#143448","#568090","#8ed0c8","青い壁"],["#1b2f5b","#84636f","#dfc689","星の稜線"]];
@@ -53,13 +54,13 @@
    G("stage").textContent=(k+1).toString().padStart(2,"0")+" / 03";
    G("time").textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
    G("score").textContent=points.toLocaleString("ja");G("combo").textContent=String(combo);
-   G("next").textContent=!g?"あと少し":((g.d<0?"左":"右")+"の壁へ　｜　"+themes[k][3]);
+   locale.text(G("next"),!g?"あと少し":((g.d<0?"左":"右")+"の壁へ　｜　"+themes[k][3]),!g?"Almost there":(g.d<0?"Left wall":"Right wall")+" · "+locale.en(themes[k][3]));
    // Deterministic state is public only to the render tree for accessibility and read-only QA.
    G("next").dataset.side=g?String(g.d):"";
    G("next").dataset.offset=g?String(Math.round(g.t-elapsed)):"";
    for(const dir of [-1,1])G(dir<0?"left":"right").dataset.lit=(g?.d===dir&&Math.abs(g.t-elapsed)<=875)?"yes":"no";
  }
- function mark(s){G("feedback").textContent=s;}
+ function mark(s){locale.text(G("feedback"),s);}
  function play(){
     cancelAnimationFrame(animate);mode="run";gates=sequence();idx=0;wall=-1;x=-1;elapsed=points=combo=best=hits=miss=0;lastT=0;
     G("intro").hidden=true;G("done").hidden=true;
@@ -83,8 +84,8 @@
  function finish(){
    mode="done";G("done").hidden=false;
    for(const id of ["left","right"])G(id).disabled=true;
-   mark("走破");G("summary").textContent=points.toLocaleString("ja")+" 点";
-   G("stats").textContent="成功 "+hits+" / "+gates.length+"　｜　最長連続 "+best+"　｜　タイム 3:03";
+   mark("走破");locale.text(G("summary"),points.toLocaleString("ja")+" 点",points.toLocaleString("en")+" points");
+   locale.text(G("stats"),"成功 "+hits+" / "+gates.length+"　｜　最長連続 "+best+"　｜　タイム 3:03","Hits "+hits+" / "+gates.length+" · Best streak "+best+" · Time 3:03");
    G("again").focus({preventScroll:true});
  }
  function frame(now){

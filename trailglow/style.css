@@ -57,3 +57,13 @@ body{margin:0;color:var(--paper);background:radial-gradient(ellipse at 12% 0%,#2
 @media(prefers-reduced-motion:no-preference){.cell[data-near="true"],.action,.pad button{transition:background-color .13s}}
 @media(min-width:681px) and (max-height:650px){.shell{margin:11px auto}.intro-copy{padding:18px 23px}.intro h2{font-size:clamp(1.9rem,4.1vw,3rem)}.poster img{min-height:0;max-height:300px}.poster-notes{padding:8px 11px}}
 body{display:flow-root}
+
+/* The bundled language picker is available on every screen. */
+
+.language-switch{display:flex;flex:none;gap:4px;align-items:center;margin-inline-start:auto}
+.language-switch button{font:inherit;font-size:12px;letter-spacing:0;line-height:1.25;min-height:36px;padding:6px 8px;border:1px solid #5a7b83;border-radius:6px;background:#182c35;color:#e9f8f8;white-space:nowrap}
+.language-switch button[aria-pressed="true"]{background:#c0eee4;color:#182c35;border-color:#c0eee4}
+.language-switch button:focus-visible{outline:2px solid #ffe29b;outline-offset:2px}
+@media(max-width:520px){header>.language-switch{margin-inline-start:0}.language-switch button{padding:6px;min-height:34px}}
+html[lang="en"] .intro h2{font-size:clamp(1.65rem,4vw,3.4rem)}
+@media(max-width:520px){.mast{flex-wrap:wrap}.mast .issue{display:none}}

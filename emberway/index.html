@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Emberway</title><link rel="stylesheet" href="style.css"><script defer src="levels.js"></script><script defer src="game.js"></script></head>
+<body><main class="shell">
+<header><div class="wordmark"><i aria-hidden="true">◇</i> KUDOU <span id="series"></span></div><button type="button" class="language" id="language"></button></header>
+<section class="panel start" id="start">
+<div class="sigil" aria-hidden="true"><span></span><span></span><span></span><b>◇</b></div>
+<div class="intro"><p id="chapterline" class="eyebrow"></p><h1 id="title"></h1><p id="tagline"></p><p class="instructions" id="instructions"></p><button id="begin" class="primary" type="button"></button><small id="start-hint"></small></div>
+</section>
+<section class="panel play" id="play" hidden>
+<div class="game-head"><div><p id="chapter" class="eyebrow"></p><h1 id="room"></h1></div><div class="stats"><div><span id="time-label"></span><output id="clock"></output></div><div><span id="light-label"></span><output id="charges"></output></div></div></div>
+<div class="game-field"><div id="board" class="board" role="group"></div><aside><p id="state" role="status"></p><p class="tips" id="tips"></p><div class="actions"><button id="flash" class="primary" type="button"></button><button id="reset" type="button"></button></div></aside></div>
+</section>
+<section class="panel result" id="result" hidden><p class="eyebrow" id="result-kicker"></p><h1 id="result-title" tabindex="-1"></h1><p id="result-text"></p><dl id="scores"></dl><a id="main-game" href="https://plicy.net/GamePlay/243303" target="_blank" rel="noopener noreferrer"></a><button id="again" class="primary" type="button"></button></section>
+<footer><span id="footer"></span><span>EMBERWAY / 04</span></footer>
+</main></body></html>
